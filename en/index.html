@@ -3,8 +3,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Survey</title><style>body{font:17px/1.6 system-ui,sans-serif;margin:8% auto;padding:16px;max-width:650px}</style><body><p id="status">…</p><script>
-(async function openSurvey(){
+<title>Survey</title><style>#status{font:17px/1.6 system-ui,sans-serif;margin:8% auto;padding:16px;max-width:650px}</style><body><p id="status">…</p><script>
+window.addEventListener('load', async function openSurvey(){
  try {
   const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const token=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');
@@ -19,5 +19,5 @@
  } catch {
   document.getElementById('status').textContent="Please open the complete survey link, including the part after #.";
  }
-})();
+}, {once:true});
 </script></body></html>

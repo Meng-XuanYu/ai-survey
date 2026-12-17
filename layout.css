@@ -1,0 +1,63 @@
+/* Keep the question and its navigation together, even on tall displays. */
+body {
+  --sheet: 1040px;
+  --edge: clamp(10px, 2.5vw, 32px);
+  --inset: clamp(16px, 2.6vw, 34px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+body:has(.pair) { --sheet: 1240px; }
+main, footer.nav, .topin, .warn {
+  width: min(var(--sheet), 100% - 2 * var(--edge));
+  max-width: none;
+  margin-inline: auto;
+}
+main {
+  margin-block: auto 0;
+  padding: var(--edge) 0 0;
+}
+.card { padding: var(--inset); }
+.card:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+.card > :last-child { margin-bottom: 0; }
+.topin { padding: 7px 0; }
+footer.nav {
+  position: sticky;
+  inset-inline: auto;
+  bottom: 0;
+  margin-block: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body::after { content: ""; height: var(--edge); flex: none; }
+.navin {
+  max-width: none;
+  padding: 14px var(--inset);
+}
+.navin .btn { min-width: 118px; }
+#msg, .pair > *, .opts > * { min-width: 0; }
+@media (min-width: 800px) {
+  .tools { float: inline-end; margin-inline-start: 18px; }
+  .tools + h1, .tools + .meta { margin-top: 4px; margin-bottom: 18px; }
+  .tools + .meta + h1 { clear: both; }
+  h1 { font-size: 25px; }
+  .q { font-size: 21px; }
+  .opts { gap: 12px; }
+  .opt { min-height: 56px; }
+}
+@media (max-width: 600px) {
+  body { --edge: 8px; }
+  .navin { flex-wrap: wrap; gap: 8px; padding: 10px var(--inset); }
+  .navin .btn { flex: 1; min-width: 0; padding-inline: 8px; }
+  #msg { order: -1; flex: 0 0 100%; }
+  #msg:empty { display: none; }
+  .opt { padding-inline: 10px; gap: 6px; }
+}
